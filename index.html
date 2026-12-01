@@ -4,16 +4,24 @@
 <meta charset="utf-8">
 <title>Fullscreen link test</title>
 <style>
-  body { background:#fff; margin:0; }
+  body { background:#fff; margin:0; font-family:sans-serif; }
   a { font-size:12px; color:#00c; }
+  #log { font-size:12px; color:#c00; white-space:pre-wrap; }
 </style>
 </head>
 <body>
   <a href="#" id="fs">masuk fullscreen</a>
+  <div id="log"></div>
   <script>
+    const log = document.getElementById('log');
     document.getElementById('fs').addEventListener('click', (e) => {
       e.preventDefault();
-      document.documentElement.requestFullscreen();
+      document.documentElement.requestFullscreen()
+        .then(() => { log.textContent = 'requestFullscreen: OK'; })
+        .catch((err) => { log.textContent = 'requestFullscreen GAGAL: ' + err; });
+    });
+    document.addEventListener('fullscreenchange', () => {
+      log.textContent += '\nfullscreenchange, isFullscreen=' + !!document.fullscreenElement;
     });
   </script>
 </body>
