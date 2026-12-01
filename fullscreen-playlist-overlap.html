@@ -6,44 +6,23 @@
 <style>
   body { background:#111; color:#eee; font-family:sans-serif; text-align:center; padding:40px; }
   video { width:80%; max-width:800px; background:#000; }
-  button { font-size:18px; padding:12px 24px; margin-top:20px; cursor:pointer; }
-  #countdown { font-size:48px; margin-top:20px; color:#f90; }
+  ol { text-align:left; max-width:600px; margin:20px auto; line-height:1.6; }
 </style>
 </head>
 <body>
   <h2>Fullscreen vs "Add to Playlist" bubble overlap test</h2>
-  <p>Video ini autoplay supaya Brave Playlist mendeteksinya (found_items terisi).</p>
 
-  <video id="vid" autoplay muted loop playsinline>
+  <video id="vid" autoplay muted loop playsinline controls>
     <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
   </video>
-  <br>
-  <button id="go">Masuk Fullscreen + mulai countdown</button>
-  <div id="countdown"></div>
 
-  <script>
-    const vid = document.getElementById('vid');
-    const btn = document.getElementById('go');
-    const cd = document.getElementById('countdown');
-
-    btn.addEventListener('click', () => {
-      // 1) Minta fullscreen SEKARANG (ini butuh user-gesture, klik ini gesture-nya).
-      vid.requestFullscreen().catch(e => console.log('fullscreen gagal:', e));
-
-      // 2) Tampilkan countdown di dalam video fullscreen itu sendiri,
-      //    supaya kamu tahu kapan harus pencet shortcut "Show playlist bubble".
-      let n = 3;
-      cd.textContent = n;
-      const timer = setInterval(() => {
-        n--;
-        if (n <= 0) {
-          cd.textContent = 'PENCET SHORTCUT PLAYLIST SEKARANG!';
-          clearInterval(timer);
-        } else {
-          cd.textContent = n;
-        }
-      }, 1000);
-    });
-  </script>
+  <ol>
+    <li>Tunggu beberapa detik sampai ikon "Add to Playlist" muncul di address bar Brave (artinya media sudah terdeteksi).</li>
+    <li>Pencet <b>F11</b> di keyboard untuk masuk fullscreen browser (bukan tombol fullscreen video).</li>
+    <li>Notice "Press [Esc] to exit full screen" akan muncul di atas layar.</li>
+    <li>Gerakkan mouse ke tepi atas layar supaya toolbar/address bar muncul lagi sementara.</li>
+    <li>Klik ikon "Add to Playlist" di address bar itu.</li>
+    <li>Amati: apakah bubble "Add to Playlist" yang muncul menutupi/numpuk dengan notice Esc, atau sebaliknya.</li>
+  </ol>
 </body>
 </html>
