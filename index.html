@@ -12,34 +12,24 @@
 </head>
 <body>
   <h2>Permission popup test</h2>
-  <p>Klik tombol, ATAU klik kanan di mana saja di halaman ini — dua-duanya memanggil fungsi
-     yang sama: minta izin notifikasi. Klik kanan akan menekan menu klik-kanan bawaan browser
-     (preventDefault) dan memanggil fungsi itu sebagai gantinya.</p>
+  <p>Klik kanan di mana saja di halaman ini — itu akan menekan menu klik-kanan bawaan browser
+     (preventDefault) dan memanggil fungsi: minta izin notifikasi.</p>
 
-  <button id="go">Minta Izin Notifikasi</button>
   <div id="log">log akan muncul di sini...</div>
 
   <script>
     const log = document.getElementById('log');
     const say = (msg) => { log.textContent += '\n' + msg; console.log(msg); };
 
-    async function askNotificationPermission(source) {
-      log.textContent = 'mulai... (trigger: ' + source + ')';
+    document.addEventListener('contextmenu', async (e) => {
+      e.preventDefault();
+      log.textContent = 'mulai... (trigger: klik kanan)';
       try {
         const result = await Notification.requestPermission();
         say('notification permission: ' + result);
-      } catch (e) {
-        say('notification permission: GAGAL - ' + e);
+      } catch (err) {
+        say('notification permission: GAGAL - ' + err);
       }
-    }
-
-    document.getElementById('go').addEventListener('click', () => {
-      askNotificationPermission('klik tombol');
-    });
-
-    document.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      askNotificationPermission('klik kanan');
     });
   </script>
 </body>
