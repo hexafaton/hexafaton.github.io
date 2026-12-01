@@ -6,6 +6,7 @@
 <style>
   body { background:#111; color:#eee; font-family:sans-serif; text-align:center; padding:40px; }
   video { width:80%; max-width:800px; background:#000; }
+  button { font-size:18px; padding:12px 24px; margin-top:16px; cursor:pointer; }
   ol { text-align:left; max-width:600px; margin:20px auto; line-height:1.6; }
 </style>
 </head>
@@ -15,14 +16,24 @@
   <video id="vid" autoplay muted loop playsinline controls>
     <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
   </video>
+  <br>
+  <button id="go">Masuk Fullscreen (otomatis, 1 klik)</button>
 
   <ol>
-    <li>Tunggu beberapa detik sampai ikon "Add to Playlist" muncul di address bar Brave (artinya media sudah terdeteksi).</li>
-    <li>Pencet <b>F11</b> di keyboard untuk masuk fullscreen browser (bukan tombol fullscreen video).</li>
+    <li>Tunggu beberapa detik sampai ikon "Add to Playlist" muncul di address bar Brave (media terdeteksi).</li>
+    <li>Klik tombol di atas — ini otomatis memanggil <code>requestFullscreen()</code>, tidak perlu F11 manual.</li>
     <li>Notice "Press [Esc] to exit full screen" akan muncul di atas layar.</li>
-    <li>Gerakkan mouse ke tepi atas layar supaya toolbar/address bar muncul lagi sementara.</li>
+    <li>Gerakkan mouse ke tepi atas layar supaya toolbar/address bar muncul lagi sementara.
+        (Ini wajib manual — JS halaman web tidak bisa mengklik UI browser.)</li>
     <li>Klik ikon "Add to Playlist" di address bar itu.</li>
-    <li>Amati: apakah bubble "Add to Playlist" yang muncul menutupi/numpuk dengan notice Esc, atau sebaliknya.</li>
+    <li>Amati: apakah bubble "Add to Playlist" menutupi/numpuk dengan notice Esc, atau sebaliknya.</li>
   </ol>
+
+  <script>
+    document.getElementById('go').addEventListener('click', () => {
+      document.getElementById('vid').requestFullscreen()
+        .catch(e => console.log('fullscreen gagal:', e));
+    });
+  </script>
 </body>
 </html>
