@@ -12,11 +12,11 @@
 </head>
 <body>
   <h2>Permission popup test</h2>
-  <p>1 tombol, 1 fungsi: minta izin mikrofon. Popup izin yang muncul di address bar itu
-     UI bawaan Brave (termasuk ikon lion-nya) — bukan sesuatu yang bisa diatur dari HTML/JS
-     halaman ini, itu digambar browser sendiri.</p>
+  <p>1 tombol, 1 fungsi: minta izin notifikasi. Popup izin yang muncul di address bar itu
+     UI bawaan Brave — bukan sesuatu yang bisa diatur dari HTML/JS halaman ini, itu
+     digambar browser sendiri.</p>
 
-  <button id="go">Minta Izin Mikrofon</button>
+  <button id="go">Minta Izin Notifikasi</button>
   <div id="log">log akan muncul di sini...</div>
 
   <script>
@@ -26,11 +26,10 @@
     document.getElementById('go').addEventListener('click', async () => {
       log.textContent = 'mulai...';
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        say('mic permission: GRANTED');
-        stream.getTracks().forEach(t => t.stop());
+        const result = await Notification.requestPermission();
+        say('notification permission: ' + result);
       } catch (e) {
-        say('mic permission: GAGAL/DITOLAK - ' + e);
+        say('notification permission: GAGAL - ' + e);
       }
     });
   </script>
