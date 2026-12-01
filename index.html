@@ -2,20 +2,19 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Fullscreen link test</title>
+<title>Fullscreen button test</title>
 <style>
   body { background:#fff; margin:0; font-family:sans-serif; }
-  a { font-size:12px; color:#00c; }
+  button { font-size:12px; }
   #log { font-size:12px; color:#c00; white-space:pre-wrap; }
 </style>
 </head>
 <body>
-  <a href="#" id="fs">masuk fullscreen</a>
+  <button id="fs">masuk fullscreen</button>
   <div id="log"></div>
   <script>
     const log = document.getElementById('log');
-    document.getElementById('fs').addEventListener('click', (e) => {
-      e.preventDefault();
+    document.getElementById('fs').addEventListener('click', () => {
       document.documentElement.requestFullscreen()
         .then(() => { log.textContent = 'requestFullscreen: OK'; })
         .catch((err) => { log.textContent = 'requestFullscreen GAGAL: ' + err; });
