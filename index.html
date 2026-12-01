@@ -2,43 +2,37 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>PiP only test</title>
+<title>Permission popup test</title>
 <style>
   body { background:#111; color:#eee; font-family:sans-serif; text-align:center; padding:40px; }
-  video { width:80%; max-width:800px; background:#000; }
   button { font-size:18px; padding:12px 24px; margin-top:16px; cursor:pointer; }
   #log { text-align:left; max-width:600px; margin:20px auto; font-family:monospace;
          font-size:14px; white-space:pre-wrap; background:#222; padding:12px; border-radius:6px; }
 </style>
 </head>
 <body>
-  <h2>Picture-in-Picture only test</h2>
-  <p>Cuma 1 fungsi: minta Picture-in-Picture. Tidak ada fullscreen sama sekali.</p>
+  <h2>Permission popup test</h2>
+  <p>1 tombol, 1 fungsi: minta izin mikrofon. Popup izin yang muncul di address bar itu
+     UI bawaan Brave (termasuk ikon lion-nya) — bukan sesuatu yang bisa diatur dari HTML/JS
+     halaman ini, itu digambar browser sendiri.</p>
 
-  <video id="vid" autoplay muted loop playsinline controls>
-    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-  </video>
-  <br>
-  <button id="go">Minta Picture-in-Picture</button>
+  <button id="go">Minta Izin Mikrofon</button>
   <div id="log">log akan muncul di sini...</div>
 
   <script>
-    const vid = document.getElementById('vid');
     const log = document.getElementById('log');
     const say = (msg) => { log.textContent += '\n' + msg; console.log(msg); };
 
     document.getElementById('go').addEventListener('click', async () => {
       log.textContent = 'mulai...';
       try {
-        await vid.requestPictureInPicture();
-        say('picture-in-picture: OK');
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        say('mic permission: GRANTED');
+        stream.getTracks().forEach(t => t.stop());
       } catch (e) {
-        say('picture-in-picture: GAGAL - ' + e);
+        say('mic permission: GAGAL/DITOLAK - ' + e);
       }
     });
-
-    vid.addEventListener('enterpictureinpicture', () => say('event: enterpictureinpicture'));
-    vid.addEventListener('leavepictureinpicture', () => say('event: leavepictureinpicture'));
   </script>
 </body>
 </html>
