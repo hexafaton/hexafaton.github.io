@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Fullscreen vs Picture-in-Picture overlap test</title>
+<title>PiP only test</title>
 <style>
   body { background:#111; color:#eee; font-family:sans-serif; text-align:center; padding:40px; }
   video { width:80%; max-width:800px; background:#000; }
@@ -12,14 +12,14 @@
 </style>
 </head>
 <body>
-  <h2>Fullscreen vs Picture-in-Picture overlap test</h2>
-  <p>Satu tombol, murni JS: masuk fullscreen LALU minta Picture-in-Picture, tanpa klik UI browser apa pun.</p>
+  <h2>Picture-in-Picture only test</h2>
+  <p>Cuma 1 fungsi: minta Picture-in-Picture. Tidak ada fullscreen sama sekali.</p>
 
   <video id="vid" autoplay muted loop playsinline controls>
     <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
   </video>
   <br>
-  <button id="go">Fullscreen + PiP (1 klik, otomatis)</button>
+  <button id="go">Minta Picture-in-Picture</button>
   <div id="log">log akan muncul di sini...</div>
 
   <script>
@@ -30,13 +30,6 @@
     document.getElementById('go').addEventListener('click', async () => {
       log.textContent = 'mulai...';
       try {
-        await vid.requestFullscreen();
-        say('fullscreen: OK');
-      } catch (e) {
-        say('fullscreen: GAGAL - ' + e);
-      }
-
-      try {
         await vid.requestPictureInPicture();
         say('picture-in-picture: OK');
       } catch (e) {
@@ -44,9 +37,6 @@
       }
     });
 
-    document.addEventListener('fullscreenchange', () => {
-      say('fullscreenchange -> isFullscreen=' + !!document.fullscreenElement);
-    });
     vid.addEventListener('enterpictureinpicture', () => say('event: enterpictureinpicture'));
     vid.addEventListener('leavepictureinpicture', () => say('event: leavepictureinpicture'));
   </script>
